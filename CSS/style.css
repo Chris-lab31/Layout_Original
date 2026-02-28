@@ -1,56 +1,89 @@
 * {
     box-sizing: border-box;
- 
 }
- 
+
 .Container {
     display: grid;
-    grid-template-columns: 200px 50px 1fr 120px;
-    grid-template-rows: 120px 50px 1fr 200px 100px;
-    grid-template-areas: 
-        "Header Header Header Header"
-        "Navbar Navbar Navbar Navbar"
-        "Sidebar Body Body Aside"
-        "Sidebar Body Body Aside"
-        "Footer Footer Footer Footer"
-    ;
-    gap: 5px;
-    padding: 5px;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto 1fr auto auto;
+    grid-template-areas:
+        "header"
+        "navbar"
+        "sidebar"
+        "body"
+        "aside"
+        "footer";
+    gap: 10px;
     height: 100vh;
- 
- 
 }
- 
+
 .item {
-    background-color: gray;
-    font-size: medium;
+    display: flex;
     justify-content: center;
     align-items: center;
-    display: flex;
-}
-
-.Header{
-    grid-area: Header;
-}
-
-.Navbar{
-    grid-area: Navbar;
-}
-
-.Sidebar{
-    grid-area: Sidebar;
-}
-
-.Aside{
-    grid-area: Aside;
+    background-color: #7e7474;
 }
 
 
-.Body{
-    grid-area: Body;
+
+.Header {
+    grid-area: header;
 }
 
-.Footer{
-    grid-area: Footer;
+.Navbar {
+    grid-area: navbar;
 }
 
+.Sidebar {
+    grid-area: sidebar;
+}
+
+.Body {
+    grid-area: body;
+}
+
+.Aside {
+    grid-area: aside;
+}
+
+.Footer {
+    grid-area: footer;
+}
+
+@media (min-width: 768px) and (max-width: 1078px) and (orientation: portrait) {
+    h1 {
+        font-size: 80px;
+    }
+
+    .item {
+        font-size: 60px;
+    }
+
+    
+    .Container {
+        grid-template-columns: 200px 1fr 120px;
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-areas:
+            "header header header"
+            "navbar navbar navbar"
+            "sidebar body aside"
+            "footer footer footer";
+    }
+}
+
+@media (min-width: 1079px) and (orientation: landscape) {
+    .item {
+        font-size: 30px;
+    }
+
+    
+    .Container {
+        grid-template-columns: 200px 1fr 120px;
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-areas:
+            "header header header"
+            "navbar navbar navbar"
+            "sidebar body aside"
+            "footer footer footer";
+    }
+}
